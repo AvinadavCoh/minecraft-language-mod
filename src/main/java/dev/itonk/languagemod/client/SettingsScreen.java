@@ -28,6 +28,8 @@ public final class SettingsScreen extends Screen {
 	private static final String[] VOICE_NAMES = {"Open mic", "Push-to-talk (hold V)", "Off"};
 	private static final int W = 260, ROW = 24;
 
+	private static final String CREDIT = "Original by AvinadavCoh: github.com/AvinadavCoh/minecraft-language-mod";
+
 	private final Screen parent;
 	private final Path dir = FabricLoader.getInstance().getConfigDir().resolve("languagemod");
 	private final List<LanguageList.Language> languages = LanguageList.load();
@@ -104,6 +106,7 @@ public final class SettingsScreen extends Screen {
 	public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
 		super.render(ctx, mouseX, mouseY, delta);
 		ctx.drawCenteredTextWithShadow(textRenderer, title, width / 2, 14, 0xFFFFFFFF);
+		ctx.drawCenteredTextWithShadow(textRenderer, CREDIT, width / 2, 26, 0xFFAAAAAA);
 		int y = 40 + 6 * ROW + 8 + 6;
 		if (rulesLocked()) {
 			ctx.drawCenteredTextWithShadow(textRenderer, "This server runs the mod: its own config sets the rules.", width / 2, y, 0xFFAAAAAA);

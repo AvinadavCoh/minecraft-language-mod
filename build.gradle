@@ -65,6 +65,13 @@ processResources {
 	}
 }
 
+// MIT only binds re-uploaders to keep the notice if the jar carries it.
+jar {
+	from("LICENSE") {
+		rename { "LICENSE_say-it-or-lose-it" }
+	}
+}
+
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 21
 }

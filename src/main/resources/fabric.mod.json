@@ -9,7 +9,7 @@
 		"sources": "https://github.com/AvinadavCoh/minecraft-language-mod",
 		"issues": "https://github.com/AvinadavCoh/minecraft-language-mod/issues"
 	},
-	"authors": ["itonk"],
+	"authors": ["AvinadavCoh"],
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {

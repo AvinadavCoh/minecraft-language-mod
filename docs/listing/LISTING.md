@@ -44,6 +44,8 @@ Inspired by Fawcette's "name every item in another language" challenge.
 - Item names come from Minecraft's own translations, built on your PC from the game's files.
 - Faster voice with an NVIDIA card: see the GitHub README.
 
+**Sharing:** re-uploads and modpacks are welcome. Please credit AvinadavCoh and link to the original: https://github.com/AvinadavCoh/minecraft-language-mod
+
 **Keys:** J dictionary, K settings, V push-to-talk (all can be changed in Controls).
 
 ## Changelog for the first upload (0.2.0)

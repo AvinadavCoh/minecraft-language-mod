@@ -104,6 +104,12 @@ Needs a JDK 21 installed (Gradle finds it via `gradle/gradle-daemon-jvm.properti
 ./gradlew runClientGameTest     # bot plays through every feature and takes screenshots
 ```
 
+## Sharing this mod
+
+You're welcome to re-upload it, include it in a modpack or build on it. Please credit **AvinadavCoh**
+and link to the original: https://github.com/AvinadavCoh/minecraft-language-mod
+The MIT license also requires keeping the copyright and license notice with every copy.
+
 ## Credits and licenses
 
 - Mod code: MIT (see `LICENSE`).

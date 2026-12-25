@@ -119,7 +119,33 @@ public final class TranslationDictionary {
 				}
 			}
 		}
+		return soundsRight(accepted, input, fuzzy);
+	}
+
+	/** Languages where speech-to-text may write the right sound with other characters. */
+	private static final Set<String> BY_SOUND = Set.of("ja", "zh");
+
+	/**
+	 * Japanese/Chinese by sound: Whisper writes 砂 as すな or スナ, Chinese homophones with other
+	 * characters. Compare the Latin readings (suna, ni tu) with the usual slip allowance.
+	 */
+	private boolean soundsRight(Set<String> accepted, String input, boolean fuzzy) {
+		if (!BY_SOUND.contains(language)) return false;
+		String said = sound(input);
+		if (said.isEmpty()) return false;
+		for (String a : accepted) {
+			String target = sound(a);
+			if (target.isEmpty()) continue;
+			if (target.equals(said)) return true;
+			int allowed = target.length() >= 8 ? 2 : target.length() >= 4 ? 1 : 0;
+			if (fuzzy && allowed > 0 && editDistance(target, said, allowed) <= allowed) return true;
+			if (target.length() >= 3 && said.contains(target)) return true; // inside a phrase: すなです
+		}
 		return false;
+	}
+
+	private String sound(String s) {
+		return Accents.strip(Romanizer.reading(language, s).toLowerCase(Locale.ROOT)).replaceAll("[^a-z]", "");
 	}
 
 	private static boolean sameWord(Set<String> accepted, String saidLetters, boolean fuzzy) {

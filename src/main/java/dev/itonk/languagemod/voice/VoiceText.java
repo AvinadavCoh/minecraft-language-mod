@@ -19,7 +19,7 @@ public final class VoiceText {
 		if (heard == null) return "";
 		// Direction marks Whisper adds around Hebrew text (U+200E/F, U+202A-202E, U+2066-2069).
 		String s = heard.replaceAll("[\\u200E\\u200F\\u202A-\\u202E\\u2066-\\u2069]", "").trim();
-		String[] words = s.split("[\\s,.;!?]+");
+		String[] words = s.split("[\\s,.;!?、。，！？]+"); // Japanese/Chinese punctuation too: "あ、あ、あ…"
 		if (words.length >= 6) {
 			Set<String> distinct = new HashSet<>();
 			for (String w : words) distinct.add(w.toLowerCase());

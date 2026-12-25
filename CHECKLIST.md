@@ -61,7 +61,8 @@ Bot = `./gradlew runClientGameTest` (src/gametest, real chat/W/Q/F/inventory/mou
 - [ ] Reading accuracy judged by a speaker (Hebrew/Japanese tables hand-written, Korean/Hindi rule-based) · owner
 - [ ] KNOWN: Minecraft's font doesn't join Hindi letters (vowel signs drawn detached); the Latin reading covers it · [SAW] 21-hindi-dictionary
 - [ ] French/German/Italian/Portuguese played · untested (same path as Spanish)
-- [ ] Voice in the new languages (Whisper ja/ko/zh/hi) · untested
+- [ ] Voice in the new languages (Whisper ja/ko/zh/hi) · owner tried Japanese 砂: Whisper writes kana (すんな/ソナ), never 砂 · 2026-10-29
+- [ ] Japanese/Chinese answers count by sound (すな/スナ/すんな for 砂, 雞蛋 for 鸡蛋) · [RAN] unit test on the real log outputs + bot 84 PASS · not yet re-tried in game · re-test
 - [ ] Modrinth + CurseForge listings · texts in docs/listing/LISTING.md; needs owner accounts + icon
 - [ ] Mod works on a second PC (PolyMC, release jar) · user tested: loads, popup, settings, language switch · 2026-10-27
 - [ ] Voice in PolyMC after the backlog fix (pană / pui crud) · needs owner

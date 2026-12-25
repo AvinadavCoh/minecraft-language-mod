@@ -18,6 +18,8 @@ class VoiceTextTest {
 		// What a real PC got for 1 s of Hebrew audio (it disconnected the player before this fix).
 		String loop = "‫-אה, ".repeat(44);
 		assertEquals("", VoiceText.clean(loop));
+		// Japanese loop from the owner's game (2026-10-29): no spaces, only 、
+		assertEquals("", VoiceText.clean("あ、".repeat(40)));
 	}
 
 	@Test

@@ -50,6 +50,35 @@ class TranslationDictionaryTest {
 		System.out.println("[dict] generated dictionary OK: " + root.getAsJsonObject("items").size() + " ids");
 	}
 
+	/** The owner said "suna" for 砂 (sand); Whisper wrote kana, never the kanji (game log 2026-10-29). */
+	@Test
+	void japaneseCountsBySound() {
+		JsonObject root = new Gson().fromJson("""
+				{"items": {"minecraft:sand": ["砂"], "minecraft:dirt": ["土"], "minecraft:oak_log": ["オークの原木"] }}""", JsonObject.class);
+		TranslationDictionary ja = TranslationDictionary.fromJson("ja", root);
+		Identifier sand = Identifier.of("minecraft", "sand");
+		for (String heard : new String[] {"砂", "すな", "スナ", "すな。", "すなです", "すんな", "ソナ"}) {
+			assertTrue(ja.matches(sand, heard, true), heard);
+		}
+		assertFalse(ja.matches(sand, "すんな", false), "the slip allowance only applies with fuzzy on");
+		assertFalse(ja.matches(sand, "しような", true));
+		assertFalse(ja.matches(sand, "ネギでクロッチするオーバーで見しよう", true));
+		assertTrue(ja.matches(Identifier.of("minecraft", "dirt"), "つち", true));
+		assertTrue(ja.matches(Identifier.of("minecraft", "oak_log"), "オークのげんぼく", true));
+		assertFalse(ja.matches(Identifier.of("minecraft", "dirt"), "つな", true), "3 sounds stay exact");
+	}
+
+	@Test
+	void chineseCountsBySound() {
+		JsonObject root = new Gson().fromJson("""
+				{"items": {"minecraft:egg": ["鸡蛋"] }}""", JsonObject.class);
+		TranslationDictionary zh = TranslationDictionary.fromJson("zh", root);
+		Identifier egg = Identifier.of("minecraft", "egg");
+		assertTrue(zh.matches(egg, "雞蛋", true), "traditional characters, same sound");
+		assertTrue(zh.matches(egg, "鸡蛋。", true));
+		assertFalse(zh.matches(egg, "牛奶", true));
+	}
+
 	/** What Whisper actually wrote for the owner's (correct, per a native speaker) "pană" / "pui crud". */
 	@Test
 	void realWhisperSpellingsOfCorrectAnswers() {
